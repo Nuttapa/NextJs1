@@ -1,0 +1,297 @@
+/* Import Google Fonts for cute/cartoon style */
+@import url('https://fonts.googleapis.com/css2?family=Fredoka+One:wght@400&family=Nunito:wght@300;400;600;700;800&family=Comic+Neue:wght@300;400;700&display=swap');
+@import "tailwindcss";
+
+/* Kamen Rider Decade Theme Variables */
+:root {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  --decade-pink: #ff1493;
+  --decade-purple: #8a2be2;
+  --decade-magenta: #dc143c;
+  --decade-gold: #ffd700;
+  --decade-black: #000000;
+  --decade-silver: #c0c0c0;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+/* Global Body Styling */
+body {
+  background: linear-gradient(135deg, #1a0b2e 0%, #16213e 25%, #0f3460 50%, #533483 75%, #7209b7 100%);
+  color: var(--foreground);
+  font-family: 'Nunito', 'Comic Neue', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, cursive, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-weight: 400;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 24, 40, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, var(--decade-pink), var(--decade-purple));
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, var(--decade-purple), var(--decade-pink));
+}
+
+/* Decade Theme Animations */
+@keyframes decade-glow {
+  0%, 100% {
+    box-shadow: 0 0 5px var(--decade-pink), 0 0 10px var(--decade-pink), 0 0 15px var(--decade-pink);
+  }
+  50% {
+    box-shadow: 0 0 10px var(--decade-purple), 0 0 20px var(--decade-purple), 0 0 30px var(--decade-purple);
+  }
+}
+
+@keyframes decade-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes decade-slide-in {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes decade-fade-up {
+  0% {
+    transform: translateY(30px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes decade-card-hover {
+  0% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  100% {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(255, 20, 147, 0.3), 0 8px 16px rgba(138, 43, 226, 0.2);
+  }
+}
+
+/* Custom Classes for Cute/Cartoon Styling */
+.cute-title {
+  font-family: 'Fredoka One', cursive;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+}
+
+.cute-text {
+  font-family: 'Nunito', cursive;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+.cute-body {
+  font-family: 'Comic Neue', cursive;
+  font-weight: 400;
+  letter-spacing: 0.2px;
+}
+
+.cute-button {
+  font-family: 'Nunito', cursive;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Classes */
+.decade-glow {
+  animation: decade-glow 2s ease-in-out infinite;
+}
+
+.decade-pulse {
+  animation: decade-pulse 1.5s ease-in-out infinite;
+}
+
+.decade-slide-in {
+  animation: decade-slide-in 0.8s ease-out;
+}
+
+.decade-fade-up {
+  animation: decade-fade-up 0.6s ease-out;
+}
+
+.decade-card:hover {
+  animation: decade-card-hover 0.3s ease-out forwards;
+}
+
+/* Card Glass Effect */
+.decade-glass {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* Button Decade Style */
+.decade-btn {
+  background: linear-gradient(45deg, var(--decade-pink), var(--decade-purple));
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.decade-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s;
+}
+
+.decade-btn:hover::before {
+  left: 100%;
+}
+
+.decade-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(255, 20, 147, 0.4);
+}
+
+/* Text Gradient */
+.decade-text {
+  background: linear-gradient(45deg, var(--decade-pink), var(--decade-purple), var(--decade-gold));
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Form Input Decade Style */
+.decade-input {
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 20, 147, 0.3);
+  transition: all 0.3s ease;
+}
+
+.decade-input:focus {
+  border-color: var(--decade-pink);
+  box-shadow: 0 0 0 3px rgba(255, 20, 147, 0.1);
+  outline: none;
+}
+
+/* Table Decade Style */
+.decade-table {
+  background: rgba(0, 0, 0, 0.2);
+  backdrop-filter: blur(10px);
+}
+
+.decade-table thead {
+  background: linear-gradient(45deg, rgba(255, 20, 147, 0.2), rgba(138, 43, 226, 0.2));
+}
+
+.decade-table tbody tr:hover {
+  background: rgba(255, 20, 147, 0.1);
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+/* Loading Spinner */
+.decade-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid rgba(255, 20, 147, 0.3);
+  border-top: 3px solid var(--decade-pink);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Portfolio Image Gallery */
+.decade-gallery {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+.decade-gallery img {
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  border: 2px solid rgba(255, 20, 147, 0.3);
+}
+
+.decade-gallery img:hover {
+  transform: scale(1.05) rotate(2deg);
+  border-color: var(--decade-pink);
+  box-shadow: 0 8px 20px rgba(255, 20, 147, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .decade-card {
+    margin: 0.5rem;
+  }
+  
+  .decade-text {
+    font-size: 1.5rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  
+  .decade-glass {
+    background: white !important;
+    border: 1px solid #ccc !important;
+  }
+}
